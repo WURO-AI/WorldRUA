@@ -1,0 +1,98 @@
+# cuRobo description of the right arm of RoboTwin 2.0's aloha-agilex robot (rsr/platforms/robotwin.py fills the
+# asset path). Derived from RoboTwin 2.0's own file for this arm (assets/embodiments/aloha-agilex/curobo_right_tmp.yml),
+# MIT License, Copyright (c) 2025 Tianxing Chen (licenses/MIT-RoboTwin.txt). The layout of the file follows cuRobo's
+# robot configuration template. What was changed: the link that carries a held object through collision checks
+# was added (tools/add_attached_object.py). See THIRD_PARTY_NOTICES.md.
+robot_cfg:
+  kinematics:
+    use_usd_kinematics: False
+    # usd_path: "FILL_THIS"
+    # usd_robot_root: "/robot"
+    # isaac_usd_path: ""
+    # usd_flip_joints: {}
+    # usd_flip_joint_limits: []
+    urdf_path: ${ROBOTWIN_ROOT}/assets/embodiments/aloha-agilex/urdf/arx5_description_isaac.urdf
+    asset_root_path: null
+
+    base_link: "fr_base_link"
+    ee_link: "fr_link6"
+    collision_link_names: 
+      [
+        "fr_base_link",
+        "fr_link1",
+        "fr_link2",
+        "fr_link3",
+        "fr_link4",
+        "fr_link5",
+        "fr_link6",
+        "fr_link7",
+        "fr_link8",
+        "right_camera",
+        "attached_object"
+      ]
+    collision_spheres: ${ROBOTWIN_ROOT}/assets/embodiments/aloha-agilex/collision_aloha_right.yml
+    collision_sphere_buffer: 0.004
+    extra_collision_spheres: {"attached_object": 24}
+    use_global_cumul: True
+    self_collision_ignore:
+      {
+        "fr_base_link": ["fr_link1"],
+        "fr_link1": ["fr_link2"],
+        "fr_link2": ["fr_link3"],
+        "fr_link3": ["fr_link4"],
+        "fr_link4": ["fr_link5", "fr_link7", "right_camera", "fr_link8"],
+        "fr_link5": ["fr_link6", "fr_link7", "right_camera", "fr_link8", "attached_object"],
+        "fr_link6": ["fr_link7", "right_camera", "fr_link8", "attached_object"],
+        "fr_link7": ["fr_link8", "right_camera", "attached_object"],
+        "fr_link8": ["attached_object"],
+        "right_camera": ["attached_object"]
+      }
+    self_collision_buffer:
+      {
+        "fr_base_link": 0.00,
+        "fr_link1": 0.00,
+        "fr_link2": 0.00,
+        "fr_link3": 0.00,
+        "fr_link4": 0.00,
+        "fr_link5": 0.00,
+        "fr_link6": 0.00,
+        "fr_link7": 0.00,
+        "fr_link8": 0.00,
+        "right_camera": 0.00,
+        "attached_object": 0.00
+      }
+
+    mesh_link_names: [
+        "fr_base_link",
+        "fr_link1",
+        "fr_link2",
+        "fr_link3",
+        "fr_link4",
+        "fr_link5",
+        "fr_link6",
+        "fr_link7",
+        "fr_link8",
+        "right_camera"
+      ]
+    lock_joints: {"fr_joint7": 0.04, "fr_joint8": 0.04}
+    extra_links: {"attached_object": {"parent_link_name": "fr_link6", "link_name": "attached_object",
+      "fixed_transform": [0, 0, 0, 1, 0, 0, 0], "joint_type": "FIXED", "joint_name": "attach_joint"}}
+
+    cspace:
+      joint_names: [
+        "fr_joint1",
+        "fr_joint2",
+        "fr_joint3",
+        "fr_joint4",
+        "fr_joint5",
+        "fr_joint6",
+        "fr_joint7",
+        "fr_joint8"
+      ]
+      retract_config: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.04, 0.04]
+      null_space_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      cspace_distance_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      max_jerk: 100.0
+      max_acceleration: 3.0
+planner:
+  frame_bias: [-0.2315, 0.3063, -0.781]

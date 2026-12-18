@@ -1,0 +1,2 @@
+{"task": "hanging_mug", "seed": 100000, "instruction": "Hang the mug on the rack.", "config": "demo_clean"}
+{"task": "handover_block", "seed": 100000, "instruction": "Lift the red block with the left arm, shift it to the right arm, and set it on the blue pad.", "config": "demo_clean"}

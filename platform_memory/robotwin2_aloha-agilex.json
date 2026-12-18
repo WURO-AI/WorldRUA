@@ -1,0 +1,735 @@
+{
+ "platform": "robotwin2/aloha-agilex",
+ "joint_limits": {
+  "fl_joint2": [
+   -0.15,
+   10.0
+  ],
+  "fl_joint4": [
+   -1.738,
+   10.0
+  ],
+  "fr_joint2": [
+   -0.179,
+   10.0
+  ],
+  "fr_joint4": [
+   -1.738,
+   10.0
+  ]
+ },
+ "sweeps": [
+  {
+   "arm": "left",
+   "joint": "fl_joint1",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 2.597,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint1",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.597,
+   "reached": -2.594,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint2",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.023,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint2",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.597,
+   "reached": -0.229,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint3",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.47,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint3",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -0.047,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint4",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.764,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint4",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -0.579,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint5",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.643,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint5",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -1.575,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint6",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 2.599,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint6",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -2.598,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint1",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.179,
+   "reached": 2.175,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint1",
+   "base": 1,
+   "dir": -1,
+   "asked": -3.022,
+   "reached": -3.007,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint2",
+   "base": 1,
+   "dir": 1,
+   "asked": 3.605,
+   "reached": 1.775,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint2",
+   "base": 1,
+   "dir": -1,
+   "asked": -1.592,
+   "reached": -0.201,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint3",
+   "base": 1,
+   "dir": 1,
+   "asked": 3.448,
+   "reached": 3.446,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint3",
+   "base": 1,
+   "dir": -1,
+   "asked": -1.75,
+   "reached": 0.207,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint4",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.121,
+   "reached": 1.763,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint4",
+   "base": 1,
+   "dir": -1,
+   "asked": -3.079,
+   "reached": -1.771,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint5",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.27,
+   "reached": 1.622,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint5",
+   "base": 1,
+   "dir": -1,
+   "asked": -2.929,
+   "reached": -1.58,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint6",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.368,
+   "reached": 2.367,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint6",
+   "base": 1,
+   "dir": -1,
+   "asked": -2.831,
+   "reached": -2.83,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint1",
+   "base": 2,
+   "dir": 1,
+   "asked": 2.149,
+   "reached": 2.146,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint1",
+   "base": 2,
+   "dir": -1,
+   "asked": -3.049,
+   "reached": -3.045,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint2",
+   "base": 2,
+   "dir": 1,
+   "asked": 3.787,
+   "reached": 2.212,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint2",
+   "base": 2,
+   "dir": -1,
+   "asked": -1.411,
+   "reached": -0.2,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint3",
+   "base": 2,
+   "dir": 1,
+   "asked": 4.036,
+   "reached": 4.034,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint3",
+   "base": 2,
+   "dir": -1,
+   "asked": -1.161,
+   "reached": 0.44,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint4",
+   "base": 2,
+   "dir": 1,
+   "asked": 1.31,
+   "reached": 1.308,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint4",
+   "base": 2,
+   "dir": -1,
+   "asked": -3.89,
+   "reached": -1.788,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint5",
+   "base": 2,
+   "dir": 1,
+   "asked": 2.372,
+   "reached": 1.604,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint5",
+   "base": 2,
+   "dir": -1,
+   "asked": -2.827,
+   "reached": -1.579,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint6",
+   "base": 2,
+   "dir": 1,
+   "asked": 2.232,
+   "reached": 2.231,
+   "stopped": false
+  },
+  {
+   "arm": "left",
+   "joint": "fl_joint6",
+   "base": 2,
+   "dir": -1,
+   "asked": -2.967,
+   "reached": -2.966,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint1",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 2.597,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint1",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.597,
+   "reached": -2.594,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint2",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.022,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint2",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.597,
+   "reached": -0.229,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint3",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.472,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint3",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -0.048,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint4",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.764,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint4",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -0.579,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint5",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 1.642,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint5",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -1.575,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint6",
+   "base": 0,
+   "dir": 1,
+   "asked": 2.6,
+   "reached": 2.599,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint6",
+   "base": 0,
+   "dir": -1,
+   "asked": -2.599,
+   "reached": -2.598,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint1",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.993,
+   "reached": 2.98,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint1",
+   "base": 1,
+   "dir": -1,
+   "asked": -2.2,
+   "reached": -2.196,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint2",
+   "base": 1,
+   "dir": 1,
+   "asked": 3.611,
+   "reached": 1.777,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint2",
+   "base": 1,
+   "dir": -1,
+   "asked": -1.587,
+   "reached": -0.258,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint3",
+   "base": 1,
+   "dir": 1,
+   "asked": 3.451,
+   "reached": 3.449,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint3",
+   "base": 1,
+   "dir": -1,
+   "asked": -1.747,
+   "reached": 0.219,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint4",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.118,
+   "reached": 1.754,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint4",
+   "base": 1,
+   "dir": -1,
+   "asked": -3.081,
+   "reached": -1.768,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint5",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.933,
+   "reached": 1.662,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint5",
+   "base": 1,
+   "dir": -1,
+   "asked": -2.265,
+   "reached": -1.575,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint6",
+   "base": 1,
+   "dir": 1,
+   "asked": 2.845,
+   "reached": 2.844,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint6",
+   "base": 1,
+   "dir": -1,
+   "asked": -2.354,
+   "reached": -2.353,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint1",
+   "base": 2,
+   "dir": 1,
+   "asked": 3.0,
+   "reached": 2.996,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint1",
+   "base": 2,
+   "dir": -1,
+   "asked": -2.197,
+   "reached": -2.193,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint2",
+   "base": 2,
+   "dir": 1,
+   "asked": 3.79,
+   "reached": 2.204,
+   "stopped": true,
+   "explained_by": "table"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint2",
+   "base": 2,
+   "dir": -1,
+   "asked": -1.409,
+   "reached": -0.257,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint3",
+   "base": 2,
+   "dir": 1,
+   "asked": 4.037,
+   "reached": 4.035,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint3",
+   "base": 2,
+   "dir": -1,
+   "asked": -1.161,
+   "reached": 0.424,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint4",
+   "base": 2,
+   "dir": 1,
+   "asked": 1.315,
+   "reached": 1.313,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint4",
+   "base": 2,
+   "dir": -1,
+   "asked": -3.885,
+   "reached": -1.788,
+   "stopped": true,
+   "explained_by": null
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint5",
+   "base": 2,
+   "dir": 1,
+   "asked": 2.816,
+   "reached": 1.666,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint5",
+   "base": 2,
+   "dir": -1,
+   "asked": -2.382,
+   "reached": -1.57,
+   "stopped": true,
+   "explained_by": "robot's own collision model"
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint6",
+   "base": 2,
+   "dir": 1,
+   "asked": 2.953,
+   "reached": 2.952,
+   "stopped": false
+  },
+  {
+   "arm": "right",
+   "joint": "fr_joint6",
+   "base": 2,
+   "dir": -1,
+   "asked": -2.246,
+   "reached": -2.245,
+   "stopped": false
+  }
+ ],
+ "gripper": {
+  "left": {
+   "closed_gap_m": 0.0,
+   "open_gap_m": 0.0766
+  },
+  "right": {
+   "closed_gap_m": 0.0,
+   "open_gap_m": 0.0766
+  }
+ },
+ "notes": [
+  "fl_joint2 stops at -0.20 rad going down with nothing in the model in its way (declared lower limit -10.00)",
+  "fl_joint4 stops at -1.79 rad going down with nothing in the model in its way (declared lower limit -10.00)",
+  "fr_joint2 stops at -0.23 rad going down with nothing in the model in its way (declared lower limit -10.00)",
+  "fr_joint4 stops at -1.79 rad going down with nothing in the model in its way (declared lower limit -10.00)"
+ ],
+ "took_s": 76.1,
+ "hold": {
+  "weak_below_m": 0.012,
+  "firm_from_m": 0.025,
+  "note": "closed gap below weak_below_m: a few newtons, slips or swings when moved fast; from firm_from_m: firm"
+ }
+}

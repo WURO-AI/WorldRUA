@@ -1,0 +1,16 @@
+name: check
+on: [push, pull_request]
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: layers, private members, skeleton vocabulary, compat names
+        run: python tools/check_structure.py --strict
+      - name: shell scripts parse
+        run: for f in bin/*.sh tools/*.sh; do bash -n "$f" || exit 1; done
+      - name: every Python file compiles
+        run: python -m compileall -q rsr runner tools services && python -m py_compile agent/rsr

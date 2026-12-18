@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldrua"
+description = "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10,<3.12"      # scipy 1.10.1 supports up to 3.11; the self-check needs 3.10
+dynamic = ["version"]
+# The run-time packages are pinned in requirements.txt and installed in a fixed order with torch and cuRobo
+# (INSTALL.md): they are deliberately not repeated here, so that `pip install -e .` never moves them.
+dependencies = []
+
+[tool.setuptools]
+packages = { find = { include = ["rsr*", "runner*"] } }
+
+[tool.setuptools.dynamic]
+version = { attr = "rsr.__version__" }

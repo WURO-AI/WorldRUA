@@ -1,0 +1,18 @@
+WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model
+Copyright 2026 The WorldRUA Authors
+
+WorldRUA's original code is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+Third-party material retains its own terms.
+- robots/panda/curobo.yml derives from NVIDIA cuRobo v0.7.8.
+  Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+  The NVIDIA License limits use to non-commercial research or evaluation.
+  See licenses/NVIDIA-License-cuRobo-0.7.txt.
+- robots/aloha-agilex/curobo_left.yml and curobo_right.yml derive from
+  RoboTwin 2.0. Copyright (c) 2025 Tianxing Chen. See licenses/MIT-RoboTwin.txt.
+
+The harness requires cuRobo v0.7.8. The optional GraspGen helper also has
+non-commercial terms. Benchmarks, simulators, data and model weights are
+distributed separately under their own licenses. See THIRD_PARTY_NOTICES.md
+for component versions, modifications and attribution.

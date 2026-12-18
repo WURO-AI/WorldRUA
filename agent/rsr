@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""rsr: the robot's command line. Sends one command to the robot's harness and prints the result.
+Images come back as files under ./out/ (open them with your image viewer / Read tool)."""
+import base64, json, os, shlex, socket, struct, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+
+
+def _cfg(name, default):
+    """Per-workspace setting (.port, .token, and for a robot on another machine .remote/.gpu/.root); the environment
+    overrides."""
+    env = os.environ.get("RSR_" + name.upper())
+    if env:
+        return env
+    try:
+        return open(os.path.join(HERE, "." + name)).read().strip() or default
+    except OSError:
+        return default
+
+
+PORT = _cfg("port", "5757")
+TOKEN = _cfg("token", "")            # what lets this folder command its robot (written here by the runner)
+REMOTE = _cfg("remote", "")          # empty: the harness runs on this machine
+GPU = _cfg("gpu", "")
+REMOTE_ROOT = _cfg("root", "")
+COMMANDS = ("info", "look", "describe", "split", "name", "view", "run", "done")
+USAGE = ("usage: ./rsr info | look [cams..] | describe <entity> [--name NAME] | split <entity> [x y] | "
+         "name <entity> <name> | view | run <program.py> [--commit] | done")
+
+
+def _request(args, stdin_text):
+    cmd, rest = args[0], args[1:]
+    req = {"cmd": cmd}
+    if cmd == "look":
+        req["cams"] = rest
+    elif cmd == "describe":
+        req["entity"] = rest[0]
+        if "--name" in rest:
+            req["name"] = rest[rest.index("--name") + 1]
+    elif cmd == "name":
+        req["entity"], req["name"] = rest[0], rest[1]
+    elif cmd == "split":
+        req["entity"] = rest[0]
+        if len(rest) >= 3:
+            req["at"] = [float(rest[1]), float(rest[2])]
+    elif cmd == "run":
+        req["code"] = stdin_text
+        req["commit"] = "--commit" in rest
+    return req
+
+
+def _local(args, stdin_text=None):
+    """The harness on this machine: one JSON request over its local socket."""
+    req = _request(args, stdin_text)
+    req["token"] = TOKEN
+    try:
+        s = socket.create_connection(("127.0.0.1", int(PORT)), timeout=7200)
+        data = json.dumps(req).encode()
+        s.sendall(struct.pack("!I", len(data)) + data)
+        hdr = b""
+        while len(hdr) < 4:
+            c = s.recv(4 - len(hdr))
+            if not c:
+                raise ConnectionError("the harness closed the connection")
+            hdr += c
+        n = struct.unpack("!I", hdr)[0]
+        buf = bytearray()
+        while len(buf) < n:
+            c = s.recv(min(1 << 20, n - len(buf)))
+            if not c:
+                raise ConnectionError("the harness closed the connection")
+            buf += c
+        s.close()
+        return buf.decode(), "", 0
+    except (ConnectionError, OSError) as e:
+        return json.dumps({"error": f"cannot reach the robot's harness on port {PORT}: {e}"}), "", 1
+
+
+def remote(args, stdin_text=None):
+    if not REMOTE:
+        return _local(args, stdin_text)
+    # --as-agent: the client on the robot's machine sends the agent's token, which it derives there (no secret
+    # travels on a command line)
+    inner = f"cd {REMOTE_ROOT} && bin/rsr_cli.sh {PORT} --as-agent " + " ".join(shlex.quote(a) for a in args)
+    hop = (f"ssh -o BatchMode=yes -o ControlMaster=auto -o ControlPath=/tmp/rsr-cm-%C -o ControlPersist=900 {GPU} {shlex.quote(inner)}"
+           if GPU else inner)
+    p = subprocess.run(["ssh", "-o", "BatchMode=yes", REMOTE, hop], input=stdin_text, capture_output=True, text=True)
+    return p.stdout, p.stderr, p.returncode
+
+
+def fmt_step(s):
+    bits = [f"#{s['i']}", s["op"]]
+    if s["op"] == "look": bits.append("+".join(s.get("cams", [])))
+    if s.get("arm"): bits.append(s["arm"])
+    if s.get("label"): bits.append(f"'{s['label']}'")
+    bits.append(s.get("verdict", "?") + (" (forecast: decided at the look)" if s.get("forecast") else ""))
+    if s["op"] == "move":
+        bits.append(("linear" if s.get("linear") else "free") + f" -> {s.get('target')}")
+        cl = s.get("clearances") or {}
+        if cl:
+            tight = sorted(cl.items(), key=lambda kv: kv[1]["clearance_mm"] - kv[1]["margin_mm"])[:3]
+            bits.append("clearance(mm)/margin: " + ", ".join(f"{k} {v['clearance_mm']}/{v['margin_mm']}" for k, v in tight))
+        if s.get("speed"): bits.append("speed " + s["speed"])
+        if s.get("partial"): bits.append("PARTIAL: " + s["partial"])
+        if s.get("executed"): bits.append(f"EXECUTED err {s.get('reached_err_mm')}mm")
+        if s.get("stopped_on_contact"): bits.append("STOPPED ON CONTACT")
+        if s.get("note"): bits.append("NOTE: " + s["note"])
+    else:
+        for k in ("grasped", "released", "handed_over", "seen_width_mm", "measured_gap_mm", "hold", "sigma_after_touch_mm", "note", "touch_failed", "warning"):
+            if k in s: bits.append(f"{k}={s[k]}")
+    if s.get("slipped"): bits.append("SLIPPED: " + s["slipped"])
+    if s.get("missed"): bits.append("MISSED: " + s["missed"])
+    for nt in s.get("notes", []) or []: bits.append("NOTE: " + nt)
+    if s.get("reason"): bits.append("REASON: " + s["reason"])
+    line = "  " + " | ".join(str(b) for b in bits)
+    for q in s.get("queries", []):
+        line += (f"\n      QUERY {q['entity']}: clearance {q['clearance_mm']} mm < margin {q['margin_mm']} mm; "
+                 f"sigma now {q['now_sigma_mm']} mm, needs <= {q['needed_sigma_mm']} mm. {q['hint']}")
+    return line
+
+
+def v3(v, n=3):
+    return "(" + ", ".join(f"{float(x):.{n}f}" for x in v) + ")"
+
+
+def fmt_entity(e):
+    flags = []
+    if e.get("held_by"): flags.append(f"HELD by {e['held_by']}")
+    if e.get("missing"): flags.append("MISSING (no longer seen where it was)")
+    if e.get("touching"): flags.append("touching " + ",".join(e["touching"]))
+    if e.get("features"): flags.append("features: " + ",".join(e["features"]))
+    if e.get("memory"): flags.append("memory: " + e["memory"])
+    return (f"  {e['name']:<8} {(e.get('color') or '?'):<6} center={v3(e['center'])} size_xyz={v3(e['size'])} top_z={e['top_z']:.3f} "
+            f"sigma={e['sigma_mm']}mm seen_from={e['closest_view_m']}m" + ("  [" + "; ".join(flags) + "]" if flags else ""))
+
+
+def show_model(m):
+    print(f"model v{m.get('version')}  table_z={m.get('table_z')}")
+    for e in m.get("entities", []): print(fmt_entity(e))
+    for n in m.get("notes", []) or []: print("  NOTE: " + n)
+    for name, r in (m.get("features") or {}).items():
+        print(f" features of {name} (refitted from this look):")
+        show_describe(r, header=False)
+    if os.environ.get("RSR_DEBUG") and m.get("timing"): print("  timing:", m["timing"])
+
+
+def show_info(r):
+    print(f"task clock {r.get('elapsed_s')}s" + (f" of {r['time_limit_s']:.0f}s allowed" if r.get("time_limit_s") else ""))
+    for a, d in r["arms"].items():
+        print(f"  {a}: tcp={v3(d['tcp_position'])} approach(+x)={v3(d['approach_dir(+x)'], 2)} closing(+y)={v3(d['closing_axis(+y)'], 2)} "
+              f"finger_gap={d['finger_gap_m'] * 1000:.0f}mm holding={d['holding']} shoulder={v3(d['shoulder'])} reach~{d['reach_m']}m")
+    g = r["gripper"]
+    print(f"  gripper: max_gap={g['max_gap'] * 1000:.0f}mm finger_len={g['finger_len'] * 1000:.0f}mm thick={g['finger_thick'] * 1000:.0f}mm "
+          f"width={g['finger_width'] * 1000:.0f}mm; fingertips are {g['tip_x'] * 1000:.0f}mm ahead of the TCP along +x")
+    print("  cameras: " + ", ".join(r["cameras"]))
+    show_model(r["model"])
+
+
+def show_describe(r, header=True):
+    if header: print(fmt_entity(r["entity"]))
+    if header and r.get("note"): print("  NOTE: " + r["note"])
+    f = r["features"]
+    if header and any(part.get("linearity", 1) < .8 and part.get("hole_center") is not None
+                      and part.get("hole_axis") is not None and part.get("hole_clear_radial", 0) > 0
+                      and part.get("hole_clear_axial", 0) > 0 for part in f.get("protrusions", [])):
+        print("  If this loop must pass over a measured bar, use goal=geo.goal(through=(loop, bar)). "
+              "For a suspended load add above=(loop['hole_center'], body_center) inside geo.goal. "
+              "For a tabletop regrasp add regrasp_by=taker to the giver's first geo.grasps call.")
+    o = f["obb"]
+    print(f"  obb: center={v3(o['center'])} size(long,short,height)={v3(o['size'])} long_axis={v3(o['long_axis'], 2)} top_center={v3(o['top_center'])}"
+          + (f" box_fit={o['box_fit']:.0%}" if 'box_fit' in o else ""))
+    if "base" in f:
+        b = f["base"]
+        print(f"  base plate: center={v3(b['center'])} extents={b['extent_u']:.3f}x{b['extent_v']:.3f} rmse={b['rmse'] * 1000:.1f}mm")
+    if "cylinder" in f:
+        c = f["cylinder"]
+        print(f"  cylinder: axis {v3(c['p0'])} -> {v3(c['p1'])} radius={c['radius'] * 1000:.1f}mm length={c['length'] * 1000:.0f}mm "
+              f"inliers={c['inlier_ratio']:.0%} around={c['angular_coverage']:.0%} rmse={c['rmse'] * 1000:.2f}mm")
+    for k, p in enumerate(f.get("protrusions", [])):
+        print(f"  protrusion[{k}]: sticks out along {v3(p['direction'], 2)} by {p['reach'] * 1000:.0f}mm, height_span={p['height_span'] * 1000:.0f}mm, center={v3(p['center'])}")
+        if p.get("linearity", 0) > 0.8:
+            print(f"      straight bar: root={v3(p['root'])} tip={v3(p['tip'])} bar_dir={v3(p['bar_dir'], 2)} length={p['bar_length'] * 1000:.0f}mm radius~{p['bar_radius'] * 1000:.0f}mm (linearity {p['linearity']})")
+        else:
+            print(f"      loop-like (linearity {p.get('linearity')}): hole_center={v3(p['hole_center'])} hole_axis={v3(p['hole_axis'], 2)} "
+                  f"clear ~{p['hole_clear_radial'] * 1000:.0f}mm radial x {p['hole_clear_axial'] * 1000:.0f}mm axial")
+    for k, r_ in enumerate(f.get("rods", [])):
+        tip = f" FREE TIP at {v3(r_['tip'])}" if r_.get("tip") else ""
+        print(f"  rod[{k}]: {v3(r_['p0'])} -> {v3(r_['p1'])} dir={v3(r_['dir'], 2)} length={r_['length'] * 1000:.0f}mm radius~{r_['radius'] * 1000:.0f}mm "
+              f"tilt_from_vertical={r_['tilt_from_vertical_deg']}deg rmse={r_['rmse'] * 1000:.1f}mm{tip}")
+    for k, c in enumerate(f.get("cavities", [])):
+        print(f"  cavity[{k}] (open container): floor_center={v3(c['floor_center'])} inner {c['inner_u']:.3f} x {c['inner_v']:.3f} along u_dir={v3(c['u_dir'], 2)} / v_dir={v3(c['v_dir'], 2)}, "
+              f"depth={c['depth'] * 1000:.0f}mm rim_z={c['rim_z']:.3f} open_top_center={v3(c['open_top_center'])} walls_seen={c['walls_seen']}")
+        for j, d in enumerate(c.get("drop_spots", [])):
+            print(f"      drop_spot[{j}]: center={v3(d['center'])} (on the floor) with nothing above it within {d['clear_radius'] * 1000:.0f}mm")
+    for k, q in enumerate(f.get("parts", [])):
+        print(f"  part[{k}] ({q['color']}, differs from the bulk): center={v3(q['center'])} size_xyz={v3(q['size_xyz'])} top_center={v3(q['top_center'])} "
+              f"long_dir={v3(q['long_dir'], 2)} length={q['length'] * 1000:.0f}mm")
+    for k, p in enumerate(f.get("planes", [])):
+        print(f"  plane[{k}]: center={v3(p['center'])} normal={v3(p['normal'], 2)} (toward the robot side) u_dir={v3(p['u_dir'], 2)} v_dir={v3(p['v_dir'], 2)} "
+              f"extents u x v={p['extent_u']:.3f}x{p['extent_v']:.3f} rmse={p['rmse'] * 1000:.1f}mm")
+        for j, b in enumerate(p.get("bumps", [])):
+            print(f"      bump[{j}] on it: center={v3(b['center'])} stands off {b['standoff'] * 1000:.0f}mm (max {b['max_standoff'] * 1000:.0f}mm), "
+                  f"{'bar' if b['elongated'] else 'blob'} length={b['length'] * 1000:.0f}mm width={b['width'] * 1000:.0f}mm long_dir={v3(b['long_dir'], 2)} "
+                  f"ends {v3(b['p0'])} .. {v3(b['p1'])}")
+
+
+def show_run(res):
+    rh = res.get("rehearsal") or {}
+    print(f"REHEARSAL verdict={rh.get('verdict')}  steps={len(rh.get('steps', []))}  certified_up_to_step={rh.get('commit_horizon')}"
+          + (f"  (steps after the look at #{rh['first_look']} are forecasts; they are decided when the look happens)" if rh.get("first_look") is not None else ""))
+    for s in rh.get("steps", []): print(fmt_step(s))
+    if rh.get("stopped"): print("  rehearsal stopped: " + str(rh["stopped"]).strip())
+    for l in rh.get("log", []): print("  log: " + l)
+    ex = res.get("executed")
+    if ex is not None:
+        print(f"REAL ran_steps={ex.get('ran_steps')} (program has {ex.get('program_steps')})" + (f"  -- {ex['why']}" if ex.get("why") else ""))
+        for s in ex.get("steps", []): print(fmt_step(s))
+        if ex.get("stopped"): print("  real run stopped: " + str(ex["stopped"]).strip())
+        if os.environ.get("RSR_DEBUG") and ex.get("spent"): print("  spent:", ex["spent"])
+        for l in ex.get("log", []): print("  log: " + l)
+    # Use observed events for feedback. A rehearsal can disagree with the executed program.
+    steps = (ex or {}).get("steps") or []
+    checks = (ex or rh).get("path_search") or {}
+    last = steps[-1] if steps else {}
+    latest = next((s for s in reversed(steps) if s.get("op") in ("look", "open", "close")), {})
+    if last.get("op") == "placement_check" and last.get("verdict") != "FEASIBLE":
+        print("  The hand already opened. Locate the payload and verify its support before another move.")
+    elif last.get("op") == "release_check" and last.get("verdict") == "INFEASIBLE":
+        print("  Keep holding. Observe the support and refit the target before retrying release_at.")
+    elif last.get("slipped"):
+        print("  Reobserve the contact and locate the object before selecting a new grip.")
+    elif (ex or {}).get("stopped") and any("not corrected automatically" in note for note in latest.get("notes", [])):
+        print("  Verify the hold in the latest camera views before planning another carry. Check for a separate object on the table.")
+    elif any(s.get("op") == "open" and "measured_gap_mm" in s and "open_width_mm" not in s for s in steps):
+        print("  A full opening stopped short. Observe the released object and check that the fingers cleared it.")
+    elif "list index out of range" in str((ex or rh).get("stopped", "")):
+        print("  If no candidate survived, log the original count and geo.why before filtering. Change the view or grip.")
+    elif ((checks.get("find_path_calls", 0) > 1 and not checks.get("batches", {}).get("plan_route"))
+          or (checks.get("multiple_endpoints") and not checks.get("find_path_calls"))):
+        print("  For independent approaches from one pose, use one geo.find_path(arm, [[T] for T in poses]).")
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help", "help"):
+        print(USAGE); return 0
+    if any(a in ("-h", "--help") for a in args):
+        print(USAGE + "      (the program API is in CLAUDE.md)"); return 0
+    if args[0] not in COMMANDS:
+        print(f"rsr: unknown command {args[0]!r}\n{USAGE}"); return 2
+    t0 = time.time()
+    stdin_text = None
+    send = list(args)
+    if args[0] == "run":
+        path = args[1]
+        stdin_text = open(path).read()
+        send = ["run", "-"] + [a for a in args[2:]]
+    out, err, rc = remote(send, stdin_text)
+    try:
+        res = json.loads(out.strip().splitlines()[-1])
+    except Exception:
+        print("rsr: no valid reply from the robot host.\nstdout:", out[-800:], "\nstderr:", err[-800:]); return 1
+    os.makedirs(OUT, exist_ok=True)
+    n = len([f for f in os.listdir(OUT) if f[:3].isdigit()])
+    files = res.pop("_files", {}) or {}
+    saved = []
+    for name, b64 in files.items():
+        p = os.path.join(OUT, f"{n:03d}_{name}"); n += 1
+        open(p, "wb").write(base64.b64decode(b64)); saved.append(os.path.relpath(p, HERE))
+    took, elapsed = res.pop("_took_s", None), res.pop("_elapsed_s", None)
+    if "error" in res:
+        print("ERROR:", res["error"]); print(res.get("traceback", ""))
+    elif res.get("raw"):
+        print(json.dumps(res, indent=1))
+    elif args[0] == "run":
+        show_run(res)
+    elif args[0] == "info":
+        show_info(res)
+    elif args[0] in ("look", "view"):
+        show_model(res.get("model", res))
+    elif args[0] == "describe":
+        show_describe(res)
+    else:
+        print(json.dumps(res))
+    if saved: print("images:", ", ".join(saved))
+    print(f"[took {took}s on robot, {time.time() - t0:.1f}s total; task clock {elapsed}s]")
+    with open(os.path.join(OUT, "calls.jsonl"), "a") as f:
+        rec = {"t0": round(t0, 2), "t1": round(time.time(), 2), "args": args[:3], "ok": "error" not in res, "clock": elapsed}
+        if args[0] == "done":
+            rec["success"] = res.get("success"); rec["stable"] = res.get("stable_after_1s"); rec["timed_out"] = res.get("timed_out", False)
+        if args[0] == "run":
+            rec["verdict"] = (res.get("rehearsal") or {}).get("verdict"); rec["ran"] = (res.get("executed") or {}).get("ran_steps")
+        f.write(json.dumps(rec) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

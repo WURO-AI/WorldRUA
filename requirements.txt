@@ -1,0 +1,21 @@
+# The harness's own Python packages, pinned to the versions it was developed and evaluated with.
+# Install them into the SAME environment as the benchmark (RoboTwin needs to be importable from the harness).
+# Order matters: torch first (CUDA 12.8 build), then these, then cuRobo from source (see INSTALL.md).
+#   pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+#   git clone --branch v0.7.8 https://github.com/NVlabs/curobo && pip install -e curobo --no-build-isolation
+numpy==1.26.4
+scipy==1.10.1
+open3d==0.18.0
+mplib==0.2.1                 # also RoboTwin's planner library; the same version
+trimesh==4.4.3
+toppra==0.6.11
+transforms3d==0.4.2
+opencv-python-headless==4.10.0.84
+pyyaml>=6
+imageio==2.34.2
+imageio-ffmpeg==0.8.1        # writes the episode videos
+matplotlib>=3.7
+setuptools==69.5.1           # pkg_resources, still imported by some of the above
+warp-lang==1.11.1            # cuRobo v0.7.8 calls warp.torch, which later warp releases removed
+rerun-sdk==0.23.1            # recordings with --debug (optional at run time: missing = no run.rrd)

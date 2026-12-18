@@ -1,0 +1,19 @@
+# Local settings and credentials
+local.env
+*.env
+# what running leaves behind
+runs/
+scenes/
+.cache/
+exports/
+__pycache__/
+*.pyc
+*.mp4
+*.rrd
+*.egg-info/
+build/
+dist/
+# editor and system files
+.DS_Store
+.idea/
+.vscode/

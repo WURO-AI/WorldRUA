@@ -1,0 +1,17 @@
+# Optional helpers. Each runs as a small local server in its OWN environment (they pin their own torch); the
+# harness runs without them and simply does not consult them. Point local.env at each environment's python.
+#
+# SAM2 (joins pieces of one object that point-cloud clustering split apart):
+#   git clone https://github.com/facebookresearch/sam2 && git -C sam2 checkout 2b90b9f
+#   pip install -e sam2   (Python 3.10+, torch 2.x with CUDA)
+#   checkpoints: sam2.1_hiera_base_plus.pt (and/or tiny/small/large) into $SAM2_CHECKPOINTS
+#   local.env: RSR_SAM2_PYTHON=<that env>/bin/python  SAM2_CHECKPOINTS=<dir>
+#
+# GraspGen (a second opinion on grasps when the geometric sampler finds only weak ones):
+#   git clone https://github.com/NVlabs/GraspGen && git -C GraspGen checkout 2dd8852
+#   follow its README (pointnet2_ops is compiled; torch 2.1 + CUDA 12.1 in its own env)
+#   checkpoints: the GraspGenModels release into $GRASPGEN_MODELS
+#   local.env: RSR_GRASPGEN_PYTHON=<that env>/bin/python  GRASPGEN_MODELS=<dir>
+#
+# For the agent (the runner launches it):
+#   Claude Code CLI:  curl -fsSL https://claude.ai/install.sh | bash      and   export ANTHROPIC_API_KEY=...
