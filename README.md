@@ -39,7 +39,7 @@ Guangyang Wu<sup>1,2,*</sup>, Zhibin Qin<sup>2,*</sup>, Wenting Luan<sup>3,*</su
 
 - **RoboTwin 2.0** · **90.6%** success vs 74.0% for OpenRUA with the same LLM, in **60% less time** per episode.
 - **LIBERO-PRO** (LIBERO-10 position swap) · **82.0%** success vs 63.6% for OpenRUA with the same LLM, with **78% fewer environment steps** per episode.
-- **Real robot** · the same harness runs a two-armed robot without change: **8 of 12** trials completed with no human intervention.
+- **Real robot** · the same harness runs a two-armed robot without change.
 
 ## 🔬 Under the hood
 
@@ -76,19 +76,6 @@ The LIBERO-10 position-swap suite covers ten tasks with 50 initial states each. 
 | Opus 5.5 | **WorldRUA** | **82.0%** | **9.8** | **966** | **25.8** |
 | DeepSeek | OpenRUA | 46.6% | 35.5 | 5,061 | 111.6 |
 | DeepSeek | **WorldRUA** | **71.4%** | **12.9** | **1,061** | **54.9** |
-
-### Real robot
-
-A two-armed ARX X5 with one fixed and two wrist RGB-D cameras, driven by the same harness and manual as in simulation, with Opus 5.5. Each task has four stages and is run four times; a trial counts when all four stages succeed with no human intervention.
-
-| Task | Trials completed ↑ |
-|:---|---:|
-| Pipetting | 3 of 4 |
-| Egg placement | 2 of 4 |
-| Block stacking | 3 of 4 |
-| **All** | **8 of 12** |
-
-Counted per stage, 43 of 48 succeed.
 
 ## 🛠️ Quick start
 
