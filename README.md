@@ -2,9 +2,9 @@
 
 # WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model
 
-Guangyang Wu<sup>1,2,*</sup>, Zhibin Qin<sup>2,*</sup>, Wenting Luan<sup>3,*</sup>, Xiufeng Song<sup>1</sup>, Wenzhen Li<sup>1</sup>, Xinchao Wang<sup>2</sup>, Yongbin Zheng<sup>3</sup>, Xiaohong Liu<sup>1,4,&dagger;</sup>
+Guangyang Wu<sup>1,2,&#42;</sup>, Zhibin Qin<sup>2,&#42;</sup>, Wenting Luan<sup>3,&#42;</sup>, Xiufeng Song<sup>1</sup>, Wenzhen Li<sup>1</sup>, Xinchao Wang<sup>2</sup>, Yongbin Zheng<sup>3</sup>, Xiaohong Liu<sup>1,4,&dagger;</sup>
 
-<sup>*</sup>Equal contribution &nbsp; <sup>&dagger;</sup>Corresponding author
+<sup>&#42;</sup>Equal contribution &nbsp; <sup>&dagger;</sup>Corresponding author
 
 <sup>1</sup>Shanghai Jiao Tong University &nbsp; <sup>2</sup>National University of Singapore &nbsp; <sup>3</sup>National University of Defense Technology &nbsp; <sup>4</sup>Shanghai Innovation Institute
 
