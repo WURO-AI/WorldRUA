@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorldRUA: One hand holds. The other looks.</title>
+<meta name="description" content="With WorldRUA, an off-the-shelf LLM can operate a robot zero-shot: the robot looks where it needs to and rehearses every move in its own world model before making it.">
+<meta property="og:title" content="WorldRUA: one hand holds, the other looks">
+<meta property="og:description" content="With WorldRUA, an off-the-shelf LLM can operate a robot zero-shot: the robot looks where it needs to and rehearses every move in its own world model before making it.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://wuro-ai.github.io/WorldRUA/">
+<meta property="og:url" content="https://wuro-ai.github.io/WorldRUA/">
+<meta property="og:site_name" content="WURO">
+<meta property="og:image" content="https://wuro-ai.github.io/WorldRUA/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A robot hangs a mug on a rack. Beside it, the world model the robot built from its own cameras.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WorldRUA: one hand holds, the other looks">
+<meta name="twitter:description" content="With WorldRUA, an off-the-shelf LLM can operate a robot zero-shot: the robot looks where it needs to and rehearses every move in its own world model before making it.">
+<meta name="twitter:image" content="https://wuro-ai.github.io/WorldRUA/media/og.jpg">
+<meta name="theme-color" content="#06080b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="top">
+  <div class="brand">
+    <a class="brand-org" href="https://wuro-ai.github.io/" aria-label="WURO home"><img src="assets/wuro-mark.svg" alt="" width="34" height="25"><span>WURO</span></a>
+    <span class="brand-sep" aria-hidden="true">/</span>
+    <a class="brand-proj" href="#top" aria-label="WorldRUA, back to top"><span>WorldRUA</span></a>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#results">Results</a>
+    <a href="#harness">Harness</a>
+    <a href="#features">Features</a>
+    <a href="#runs">Runs</a>
+  </nav>
+  <a class="btn btn-solid btn-sm" href="https://github.com/WURO-AI/WorldRUA">Code</a>
+</header>
+
+<main id="main">
+
+<!-- ───────────── Hero: the claim, then one whole task ───────────── -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="hero-cloud" aria-hidden="true"></canvas>
+  <div class="hero-top wrap">
+    <p class="eyebrow">WorldRUA <span>Zero-Shot Robot-Use Agents with a Built-in World Model</span></p>
+    <h1><span>One hand holds.</span> <span>The other <em>looks.</em></span></h1>
+    <p class="lede">An off-the-shelf LLM operates the robot, zero-shot. Before a tight move it sends the free hand's camera to look<span class="lede-more">, then rehearses the move in the robot's own world model</span>. The physical world has no&nbsp;undo.</p>
+    <p class="task"><span>The whole instruction</span><q>Hang the mug on the rack.</q></p>
+  </div>
+
+  <div class="hero-film">
+    <div class="clip hero-clip" data-clip data-captions="[[0.0, &quot;R&quot;, &quot;One glance gives a rough model of the scene.&quot;], [3.0, &quot;R&quot;, &quot;Every move is rehearsed in that model first.&quot;], [6.0, &quot;L&quot;, &quot;The first move is a look: the wrist camera goes to the mug.&quot;], [7.92, &quot;L&quot;, &quot;It looks where the next move needs it.&quot;], [11.12, &quot;R&quot;, &quot;The grasp is rehearsed on what it just saw.&quot;], [14.0, &quot;L&quot;, &quot;Then the robot grasps.&quot;], [17.52, &quot;L&quot;, &quot;Every move: first in the world model, then for real.&quot;], [21.36, &quot;L&quot;, &quot;The right hand takes over.&quot;], [23.88, &quot;R&quot;, &quot;The carry to the rack is rehearsed.&quot;], [25.84, &quot;R&quot;, &quot;The rehearsal cannot decide. The robot does not move.&quot;], [28.08, &quot;L&quot;, &quot;So the free hand goes to look.&quot;], [30.12, &quot;L&quot;, &quot;One hand holds. The other looks.&quot;], [33.52, &quot;R&quot;, &quot;Rehearsed again. This time it passes.&quot;], [37.36, &quot;L&quot;, &quot;The mug goes on the hook.&quot;], [42.56, &quot;R&quot;, &quot;One last glance: the mug hangs on the hook.&quot;], [44.56, &quot;L&quot;, &quot;Look. Rehearse. Act.&quot;]]">
+      <span class="pl pl-a"><b>The robot</b><i>what it does</i></span>
+      <span class="pl pl-b"><b>Its own world model</b><i>where each move is tried first</i></span>
+      <video class="v-wide" muted loop playsinline controls preload="none" poster="media/hero.jpg" width="1600" height="598" aria-label="One whole task, hanging a mug on a rack, shown twice side by side: the robot, and the world model it builds. A glance gives a rough model. The left wrist camera takes a closer look at the mug, the grasp is rehearsed in the model, and the hand picks the mug up and passes it to the right hand. The carry to the rack is rehearsed and the rehearsal cannot decide, so the robot does not move; the free left hand goes to look at the hook while the right hand holds the mug. Rehearsed again, the carry passes, and the mug goes on the hook. A blue line marks each look.">
+        <source src="media/hero.mp4" type="video/mp4">
+      </video>
+      <video class="v-tall" muted loop playsinline controls preload="none" poster="media/hero-tall.jpg" width="800" height="1260" aria-label="One whole task, hanging a mug on a rack, shown twice side by side: the robot, and the world model it builds. A glance gives a rough model. The left wrist camera takes a closer look at the mug, the grasp is rehearsed in the model, and the hand picks the mug up and passes it to the right hand. The carry to the rack is rehearsed and the rehearsal cannot decide, so the robot does not move; the free left hand goes to look at the hook while the right hand holds the mug. Rehearsed again, the carry passes, and the mug goes on the hook. A blue line marks each look.">
+        <source src="media/hero-tall.mp4" type="video/mp4">
+      </video>
+      <p class="cap" hidden></p>
+      <button class="clip-toggle" type="button" hidden aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
+    </div>
+
+    <div class="loopbar" data-loopbar data-phases="[[0.0, &quot;look&quot;], [3.0, &quot;rehearse&quot;], [6.0, &quot;act&quot;], [7.92, &quot;look&quot;], [11.12, &quot;rehearse&quot;], [14.0, &quot;act&quot;], [23.88, &quot;rehearse&quot;], [28.08, &quot;act&quot;], [30.12, &quot;look&quot;], [33.52, &quot;rehearse&quot;], [37.36, &quot;act&quot;], [42.56, &quot;look&quot;], [44.56, &quot;act&quot;]]" data-duration="46.76">
+      <ol class="verbs" aria-label="The loop the film runs through, again and again">
+        <li data-phase="look"><b>Look</b><i>A camera goes where the next move needs it.</i></li>
+        <li data-phase="rehearse"><b>Rehearse</b><i>The move is tried in the world model.</i></li>
+        <li data-phase="act" class="act"><b>Act</b><i>Only what passes reaches the robot.</i></li>
+      </ol>
+      <div class="track" aria-hidden="true"><i class="head"></i></div>
+    </div>
+  </div>
+
+  <div class="hero-copy wrap">
+    <div class="actions">
+      <a class="btn btn-solid" href="https://github.com/WURO-AI/WorldRUA">Code on GitHub</a>
+      <a class="btn btn-ghost" href="https://arxiv.org/abs/2612.38306">Paper</a>
+      <a class="btn btn-ghost" href="#cite">BibTeX</a>
+    </div>
+    <p class="authors">Guangyang Wu<sup>1,2,*</sup>, Zhibin Qin<sup>2,*</sup>, Wenting Luan<sup>3,*</sup>, Xiufeng Song<sup>1</sup>, Wenzhen Li<sup>1</sup>, Xinchao Wang<sup>2</sup>, Yongbin Zheng<sup>3</sup>, Xiaohong Liu<sup>1,4,&dagger;</sup></p>
+    <p class="affils" aria-label="Affiliations"><sup>1</sup>Shanghai Jiao Tong University &nbsp; <sup>2</sup>National University of Singapore &nbsp; <sup>3</sup>National University of Defense Technology &nbsp; <sup>4</sup>Shanghai Innovation Institute</p>
+    <p class="affils"><sup>*</sup>Equal contribution &nbsp; <sup>&dagger;</sup>Corresponding author</p>
+  </div>
+</section>
+
+<div class="band">
+<!-- ───────────── Results ───────────── -->
+<section class="results" id="results" aria-labelledby="results-h">
+  <div class="wrap head">
+    <p class="bridge">Against OpenRUA with the same LLM on two public benchmarks, and on a real robot:</p>
+    <h2 class="h-m" id="results-h">Zero-shot. Faster. Precise where it&nbsp;counts.</h2>
+    <div class="seg" role="group" aria-label="Agent model">
+      <span class="seg-l">Agent model</span>
+      <button type="button" data-model="opus" aria-pressed="true">Opus 5.5</button>
+      <button type="button" data-model="deepseek" aria-pressed="false">DeepSeek</button>
+    </div>
+  </div>
+
+  <div class="wrap pillars">
+    <div class="pillar reveal">
+      <h3>Zero-shot</h3>
+      <p class="p-sub">Success rate</p>
+      <div class="pair" data-metric="rt_mean" data-unit="%" data-max="100">
+        <p class="pair-t">RoboTwin 2.0</p>
+        <div class="bar us"><i style="--w:90.6%"></i><b>90.6%</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:74.0%"></i><b>74.0%</b><span>OpenRUA</span></div>
+      </div>
+      <div class="pair" data-metric="lp_succ" data-unit="%" data-max="100">
+        <p class="pair-t">LIBERO-PRO</p>
+        <div class="bar us"><i style="--w:82.0%"></i><b>82.0%</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:63.6%"></i><b>63.6%</b><span>OpenRUA</span></div>
+      </div>
+    </div>
+
+    <div class="pillar reveal">
+      <h3>Faster</h3>
+      <p class="p-sub">Cost of one episode</p>
+      <div class="pair" data-metric="rt_min" data-unit=" min" data-max="36">
+        <p class="pair-t">RoboTwin 2.0 <span>minutes</span></p>
+        <div class="bar us"><i style="--w:22.2%"></i><b>8.0 min</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:55.6%"></i><b>20.0 min</b><span>OpenRUA</span></div>
+      </div>
+      <div class="pair" data-metric="lp_steps" data-unit="" data-max="5200">
+        <p class="pair-t">LIBERO-PRO <span>environment steps</span></p>
+        <div class="bar us"><i style="--w:18.6%"></i><b>966</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:85.6%"></i><b>4,452</b><span>OpenRUA</span></div>
+      </div>
+    </div>
+
+    <div class="pillar reveal precision">
+      <h3>Precise</h3>
+      <p class="p-sub">Success rate when it gets hard</p>
+      <ul>
+        <li><b><span data-count="82" data-dec="0">82</span>%</b><span class="lab">with less than 5&nbsp;mm of clearance</span></li>
+        <li><b><span data-count="86" data-dec="0">86</span>%</b><span class="lab">on tasks with five or more touches</span></li>
+      </ul>
+    </div>
+
+    <div class="pillar reveal real">
+      <div class="real-copy">
+        <h3>On a real robot <span class="real-tag">Opus 5.5</span></h3>
+        <p class="real-n"><b>8 of 12</b><span class="lab">trials completed with no human intervention: pipetting, egg placement, block stacking</span></p>
+      </div>
+      <figure class="real-fig">
+        <div class="real-pair">
+          <img src="media/real-wrist.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Photo from the left hand's wrist camera on the real robot: the pipette's tip above a tube rack and a beaker on a wooden table.">
+          <img src="media/real-model.jpg" width="960" height="720" loading="lazy" decoding="async" alt="The robot's world model at the same moment: the right hand holds the pipette above the tube, inside the left wrist camera's field of view.">
+        </div>
+        <figcaption>Right hand holds the pipette. Left hand's wrist camera checks the tip and the tube.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap"><p class="fine"><a href="https://github.com/WURO-AI/WorldRUA">Full tables in the README →</a></p></div>
+</section>
+
+<!-- ───────────── One harness: the loop and a whole run ───────────── -->
+<section class="harness" id="harness" aria-labelledby="harness-h">
+  <div class="wrap head">
+    <p class="bridge">What it takes:</p>
+    <h2 class="h-m" id="harness-h">One harness.</h2>
+    <p class="sub">An off-the-shelf LLM does the thinking. WorldRUA is the harness around it: the LLM writes a short program, the harness rehearses it in the robot's world model, and only what passes reaches the robot.</p>
+  </div>
+
+  <div class="wrap harness-grid" id="loop" data-cycle>
+    <div class="loop-col">
+    <div class="ring reveal" role="img" aria-label="A loop of four steps: look, model, rehearse, act. From rehearse, a path leads back to look when a move is still in doubt.">
+      <svg viewBox="24 24 352 352" aria-hidden="true">
+        <defs><marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5 8 5 1 8.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <circle class="track" cx="200" cy="200" r="150"/>
+        <circle class="arc" cx="200" cy="200" r="150"/>
+        <path class="back" d="M200 326V78" marker-end="url(#tip)"/>
+        <circle class="node" data-i="0" cx="200" cy="50" r="10"/>
+        <circle class="node" data-i="1" cx="350" cy="200" r="10"/>
+        <circle class="node" data-i="2" cx="200" cy="350" r="10"/>
+        <circle class="node amber" data-i="3" cx="50" cy="200" r="10"/>
+        <circle class="orb" cx="200" cy="50" r="8"/>
+      </svg>
+      <span class="r-top" data-i="0" aria-hidden="true">Look</span>
+      <span class="r-right" data-i="1" aria-hidden="true">Model</span>
+      <span class="r-bottom" data-i="2" aria-hidden="true">Rehearse</span>
+      <span class="r-left" data-i="3" aria-hidden="true">Act</span>
+      <span class="r-mid" aria-hidden="true">in doubt?<br>look again</span>
+    </div>
+      <p class="loop-cap">One loop for every task. A rehearsal that cannot decide sends a camera back for another look.</p>
+    </div>
+
+    <div class="term reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>from one run: “press the button on the alarm clock”</span></div>
+      <ol class="runlog">
+        <li data-i="0"><span class="st">Look</span><code><span class="c">$</span> ./rsr look<span class="fl"></span></code><span class="vd"><i>8 objects found</i></span></li>
+        <li data-i="1"><span class="st">Model</span><code><span class="c">$</span> ./rsr describe e6<span class="fl"> --name clock</span></code><span class="vd"><i>clock: 3.8k points</i></span></li>
+        <li class="more"><span>⋯</span></li>
+        <li data-i="2" class="rej"><span class="st">Rehearse</span><code><span class="c">$</span> ./rsr run programs/press.py<span class="fl"></span></code><span class="vd"><b>INFEASIBLE</b></span></li>
+        <li data-i="3" class="act"><span class="st">Act</span><code><span class="c">$</span> ./rsr run programs/press.py<span class="fl"> --commit</span></code><span class="vd"><b>FEASIBLE</b></span></li>
+      </ol>
+      <p class="term-cap">The LLM's commands, abridged. The INFEASIBLE program never reached the robot; its revision&nbsp;did.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ───────────── Three features of the harness ───────────── -->
+<section class="features" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <h2 class="kicker" id="features-h">Three features of the harness</h2>
+
+    <div class="stagebox" id="look">
+      <div class="frow">
+        <div class="fcopy">
+          <p class="ftag"><b>01</b>Active perception</p>
+          <h3 class="fh fh-xl">Looking is <em>part of&nbsp;acting.</em></h3>
+          <p>Nobody hands the robot a model of the scene. It builds one by looking, and where to look is its own call: which object, how close, with which camera. Asked to put a mug in the microwave, it went to see those two up&nbsp;close.</p>
+          <p class="try"><b>Try it.</b> Point anywhere, and the arm brings the wrist camera over.</p>
+        </div>
+    <figure class="lens reveal" data-lens style="--x:46%;--y:47%;--cx:24.45%;--cy:29.51%">
+      <div class="lens-stage">
+        <img class="lens-a" src="media/lens-coarse.jpg" width="916" height="688" loading="lazy" alt="World model of a kitchen counter before any close look. The microwave and the mug are rough grey blocks.">
+        <img class="lens-b" src="media/lens-precise.jpg" width="916" height="688" loading="lazy" alt="The same view after the close looks. The microwave and the mug are dense, exact point clouds.">
+        <img class="lens-arm" src="media/lens-arm-still.webp" width="916" height="688" loading="lazy" alt="The robot's arm reaching toward the microwave, wrist camera first.">
+        <canvas class="lens-arm-cv" width="916" height="688" hidden aria-hidden="true"></canvas>
+        <svg class="lens-ray" viewBox="0 0 916 688" preserveAspectRatio="none" aria-hidden="true"><line class="halo" x1="224" y1="203" x2="421" y2="323"/><line class="core" x1="224" y1="203" x2="421" y2="323"/></svg>
+        <span class="lens-ring" aria-hidden="true"></span>
+        <span class="lens-cam" aria-hidden="true">WRIST CAMERA</span>
+      </div>
+    </figure>
+      </div>
+    </div>
+
+    <div class="frow flip" id="on-demand">
+      <div class="fcopy">
+        <p class="ftag"><b>02</b>Reconstruction on demand</p>
+        <h3 class="fh">Exact where the task needs it. Rough everywhere else.</h3>
+        <p>Eight objects sat on the alarm-clock table. Two close looks rebuilt one of them, the clock. The other seven stayed rough blocks, which is all the robot needs to steer clear of them.</p>
+      </div>
+      <figure class="cmp reveal" data-cmp style="--t:1">
+        <div class="cmp-stage">
+          <img class="cmp-a" src="media/ondemand-before.jpg" width="916" height="688" loading="lazy" alt="World model of the alarm-clock table after one glance: eight objects, all rough blocks, the clock only partly seen.">
+          <img class="cmp-b" src="media/ondemand-after.jpg" width="916" height="688" loading="lazy" alt="The same view at the end of the task: the clock is an exact point cloud, the other seven objects are the same rough blocks.">
+          <svg class="cmp-ov" viewBox="0 0 916 688" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="cmp-g" cx="326" cy="394" r="118" gradientUnits="userSpaceOnUse"><stop offset=".62" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+              <mask id="cmp-m"><rect width="916" height="688" fill="url(#cmp-g)"/></mask>
+            </defs>
+            <rect width="916" height="688" fill="#f4f6f8" opacity=".3" mask="url(#cmp-m)"/>
+            <circle class="cmp-ring-halo" cx="326" cy="394" r="96"/><circle class="cmp-ring" cx="326" cy="394" r="96"/>
+          </svg>
+          <span class="cmp-tag" aria-hidden="true">Rebuilt: 3.8k → 9.2k points</span>
+        </div>
+        <div class="cmp-ctl">
+          <span>After one glance</span>
+          <input type="range" min="0" max="100" value="100" aria-label="Fade between the world model after one glance and at the end of the task">
+          <span>End of the task</span>
+        </div>
+      </figure>
+    </div>
+
+    <div class="frow" id="update">
+      <div class="fcopy">
+        <p class="ftag"><b>03</b>Updated after every touch</p>
+        <h3 class="fh">The robot moves things. Then it looks&nbsp;again.</h3>
+        <p>Closing a microwave door takes three pushes. Each push leaves the real door somewhere the model has not seen, so each is followed by a look, and the model's door moves to match.</p>
+      </div>
+      <figure class="sync reveal">
+        <div class="sync-clip" data-clip data-captions="[[0, &quot;L&quot;, &quot;The robot pushes the microwave door.&quot;], [1.3, &quot;R&quot;, &quot;Its model still has the door where it last saw it.&quot;], [2.3, &quot;R&quot;, &quot;One look, and the model&#x27;s door moves to match.&quot;], [4.3, &quot;L&quot;, &quot;A second push.&quot;], [6.5, &quot;R&quot;, &quot;Look. The model follows.&quot;], [8.6, &quot;L&quot;, &quot;A third push shuts it.&quot;], [11.03, &quot;R&quot;, &quot;Look. Shut in the model too.&quot;]]">
+          <video class="v-wide" muted loop playsinline controls preload="none" poster="media/update.jpg" width="1136" height="490" aria-label="A robot arm pushes a microwave door shut in three pushes. Beside it, in the robot&#x27;s world model, the door stays where it was last seen during each push, then jumps to the new angle when the robot looks. A blue line marks each look.">
+            <source src="media/update.mp4" type="video/mp4">
+          </video>
+          <video class="v-tall" muted loop playsinline controls preload="none" poster="media/update-tall.jpg" width="560" height="996" aria-label="A robot arm pushes a microwave door shut in three pushes. Beside it, in the robot&#x27;s world model, the door stays where it was last seen during each push, then jumps to the new angle when the robot looks. A blue line marks each look.">
+            <source src="media/update-tall.mp4" type="video/mp4">
+          </video>
+          <p class="cap" hidden></p>
+          <button class="clip-toggle" type="button" hidden aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Harder tasks ───────────── -->
+<section class="moments" id="runs" aria-labelledby="runs-h">
+  <div class="wrap moments-head">
+    <h2 class="kicker" id="runs-h">Harder tasks, same loop</h2>
+    <div class="tabs" role="tablist" aria-label="Four logged runs">
+      <button role="tab" id="tab-coin" aria-controls="m-coin" aria-selected="true"><span>01</span>The coin</button>
+      <button role="tab" id="tab-block" aria-controls="m-block" aria-selected="false" tabindex="-1"><span>02</span>The block</button>
+      <button role="tab" id="tab-bowls" aria-controls="m-bowls" aria-selected="false" tabindex="-1"><span>03</span>The bowls</button>
+      <button role="tab" id="tab-moka" aria-controls="m-moka" aria-selected="false" tabindex="-1"><span>04</span>The moka pots</button>
+    </div>
+  </div>
+
+  <article class="moment" id="m-coin" role="tabpanel" aria-labelledby="tab-coin">
+    <div class="wrap story">
+      <div>
+        <p class="task sm"><span>Instruction</span><q>Put the coin into the piggy bank.</q></p>
+        <h3>The model lost the coin. A&nbsp;look found&nbsp;it.</h3>
+      </div>
+      <p class="one">At the top of the lift the gripper read fully closed, so the model took the 2.6&nbsp;cm coin as dropped. The free hand's camera went to look: still pinched at the fingertip.</p>
+    </div>
+    <div class="stage">
+      <div class="clip" data-clip data-captions="[[0.0, &quot;L&quot;, &quot;The left hand pinches a 2.6 cm coin and lifts it.&quot;], [2.6, &quot;R&quot;, &quot;The gripper reads fully closed. The world model takes the coin as dropped.&quot;], [5.4, &quot;L&quot;, &quot;So the right hand comes over. Not to take the coin: to look.&quot;], [7.3, &quot;L&quot;, &quot;Its wrist camera finds the coin, still pinched at the fingertip.&quot;], [9.2, &quot;R&quot;, &quot;In its world model, the coin is back in the hand.&quot;], [11.5, &quot;L&quot;, &quot;The right hand takes it over.&quot;], [15.6, &quot;L&quot;, &quot;And drops it into the slot.&quot;]]">
+        <video class="v-wide" muted loop playsinline controls preload="none" poster="media/coin.jpg" width="1600" height="598" aria-label="A robot&#x27;s left hand lifts a small coin. Its world model takes the coin as dropped. The right hand comes over and its wrist camera looks at the left fingertip, where the coin still is. The right hand takes the coin and drops it into a piggy bank. A blue line marks the look.">
+          <source src="media/coin.mp4" type="video/mp4">
+        </video>
+        <video class="v-tall" muted loop playsinline controls preload="none" poster="media/coin-tall.jpg" width="800" height="1204" aria-label="A robot&#x27;s left hand lifts a small coin. Its world model takes the coin as dropped. The right hand comes over and its wrist camera looks at the left fingertip, where the coin still is. The right hand takes the coin and drops it into a piggy bank. A blue line marks the look.">
+          <source src="media/coin-tall.mp4" type="video/mp4">
+        </video>
+        <p class="cap" hidden></p>
+        <button class="clip-toggle" type="button" hidden aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="moment" id="m-block" role="tabpanel" aria-labelledby="tab-block">
+    <div class="wrap story">
+      <div>
+        <p class="task sm"><span>Instruction</span><q>Pass the block from hand to hand, then onto the pad.</q></p>
+        <h3>Dropped mid-handover. Recovered by&nbsp;looking.</h3>
+      </div>
+      <p class="one">The block fell during the hand-over. One look put it back in the model. The first regrasp was refused, because a finger would enter space no camera had seen, so the wrist camera looked there too.</p>
+    </div>
+    <div class="stage">
+      <div class="clip" data-clip data-captions="[[0.0, &quot;L&quot;, &quot;Mid-handover, the right hand closes.&quot;], [2.48, &quot;L&quot;, &quot;On nothing. The block has dropped to the table.&quot;], [5.28, &quot;L&quot;, &quot;The right hand backs off to look.&quot;], [7.08, &quot;R&quot;, &quot;Something red on the table, while the model still has the block in the left hand.&quot;], [10.68, &quot;R&quot;, &quot;One more look, and the model agrees: the block is on the table.&quot;], [13.44, &quot;R&quot;, &quot;No grasp passes. Each one puts a finger where no camera has looked.&quot;], [16.44, &quot;L&quot;, &quot;So the wrist camera looks there, from one side and then another.&quot;], [19.13, &quot;R&quot;, &quot;The block fills in.&quot;], [22.36, &quot;L&quot;, &quot;Now a grasp passes, and the hand picks it up.&quot;]]">
+        <video class="v-wide" muted loop playsinline controls preload="none" poster="media/block.jpg" width="1600" height="598" aria-label="During a hand-over a red block drops to the table. The right wrist camera looks down and the world model, which still had the block in the left hand, moves it to the table. Every regrasp is refused until the wrist camera has looked at the block from two more sides; then the hand picks it up. A blue line marks each look.">
+          <source src="media/block.mp4" type="video/mp4">
+        </video>
+        <video class="v-tall" muted loop playsinline controls preload="none" poster="media/block-tall.jpg" width="800" height="1204" aria-label="During a hand-over a red block drops to the table. The right wrist camera looks down and the world model, which still had the block in the left hand, moves it to the table. Every regrasp is refused until the wrist camera has looked at the block from two more sides; then the hand picks it up. A blue line marks each look.">
+          <source src="media/block-tall.mp4" type="video/mp4">
+        </video>
+        <p class="cap" hidden></p>
+        <button class="clip-toggle" type="button" hidden aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="moment" id="m-bowls" role="tabpanel" aria-labelledby="tab-bowls">
+    <div class="wrap story">
+      <div>
+        <p class="task sm"><span>Instruction</span><q>Stack the three bowls.</q></p>
+        <h3>Six carries rejected. None tried on the&nbsp;robot.</h3>
+      </div>
+      <p class="one">The bowl swung 117° in the grip. Six ways to carry it on failed in the model, so the robot set it down and grasped it again.</p>
+    </div>
+    <div class="stage">
+      <div class="clip" data-clip data-captions="[[0.0, &quot;L&quot;, &quot;The right hand lifts a bowl by its rim.&quot;], [1.6, &quot;R&quot;, &quot;A glance: the bowl has swung 117\u00b0 in the grip.&quot;], [5.2, &quot;L&quot;, &quot;The wrist camera takes a closer look at it.&quot;], [8.6, &quot;R&quot;, &quot;Ways to carry it on are tried in the model.&quot;], [12.2, &quot;R&quot;, &quot;Six are rejected. None reached the robot.&quot;], [15.0, &quot;L&quot;, &quot;So the robot sets the bowl back down.&quot;], [17.96, &quot;L&quot;, &quot;Later, a fresh grasp, and it stacks.&quot;], [22.06, &quot;L&quot;, &quot;Three bowls, one stack.&quot;]]">
+        <video class="v-wide" muted loop playsinline controls preload="none" poster="media/bowls.jpg" width="1600" height="598" aria-label="A robot lifts a bowl, and a glance shows it has swung in the grip. Its wrist camera takes a closer look. Six ways to carry the bowl on are rejected in the world model, so the robot sets it down, grasps it again later and completes the stack of three bowls. A blue line marks the look.">
+          <source src="media/bowls.mp4" type="video/mp4">
+        </video>
+        <video class="v-tall" muted loop playsinline controls preload="none" poster="media/bowls-tall.jpg" width="800" height="1204" aria-label="A robot lifts a bowl, and a glance shows it has swung in the grip. Its wrist camera takes a closer look. Six ways to carry the bowl on are rejected in the world model, so the robot sets it down, grasps it again later and completes the stack of three bowls. A blue line marks the look.">
+          <source src="media/bowls-tall.mp4" type="video/mp4">
+        </video>
+        <p class="cap" hidden></p>
+        <button class="clip-toggle" type="button" hidden aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="moment" id="m-moka" role="tabpanel" aria-labelledby="tab-moka">
+    <div class="wrap story">
+      <div>
+        <p class="task sm"><span>Instruction</span><q>Put both moka pots on the stove.</q></p>
+        <h3>Three collisions that never&nbsp;happened.</h3>
+      </div>
+      <p class="one">Lowering the second pot next to the first failed in rehearsal three times. Only the fourth attempt was made for real.</p>
+    </div>
+    <div class="stage">
+      <div class="clip" data-clip data-captions="[[0, &quot;R&quot;, &quot;Rehearsal: lower the second pot onto the stove.&quot;], [2.4, &quot;R&quot;, &quot;Rejected. The hand would hit the first pot.&quot;], [6.6, &quot;L&quot;, &quot;So the robot looks at the pot in the way.&quot;], [8.0, &quot;R&quot;, &quot;That pot turns exact.&quot;], [11.6, &quot;R&quot;, &quot;A new plan, rehearsed.&quot;], [15.0, &quot;R&quot;, &quot;Rejected again.&quot;], [18.6, &quot;L&quot;, &quot;The robot moves only as far as the rehearsal allowed.&quot;], [20.6, &quot;R&quot;, &quot;A third try.&quot;], [22.8, &quot;R&quot;, &quot;Rejected.&quot;], [25.6, &quot;R&quot;, &quot;A higher release point. This one passes.&quot;], [30.6, &quot;L&quot;, &quot;Only this fourth descent is made for real.&quot;]]">
+        <video class="v-wide" muted loop playsinline controls preload="none" poster="media/moka.jpg" width="1600" height="598" aria-label="While the robot waits, its world model rehearses lowering a moka pot and marks a collision with the pot already on the stove. The robot looks at that pot, two more descents are rejected, and a higher one passes and runs.">
+          <source src="media/moka.mp4" type="video/mp4">
+        </video>
+        <video class="v-tall" muted loop playsinline controls preload="none" poster="media/moka-tall.jpg" width="800" height="1204" aria-label="While the robot waits, its world model rehearses lowering a moka pot and marks a collision with the pot already on the stove. The robot looks at that pot, two more descents are rejected, and a higher one passes and runs.">
+          <source src="media/moka-tall.mp4" type="video/mp4">
+        </video>
+        <p class="cap" hidden></p>
+        <button class="clip-toggle" type="button" hidden aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Pause</span></button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ───────────── Closer ───────────── -->
+<section class="closer" id="cite" aria-labelledby="cite-h">
+  <div class="closer-glow" aria-hidden="true"></div>
+  <div class="wrap closer-grid">
+    <div class="closer-copy">
+      <h2 id="cite-h">No undo.<br><em>So rehearse.</em></h2>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://github.com/WURO-AI/WorldRUA">Code on GitHub</a>
+      </div>
+      <p class="paper"><b>WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model</b><br>Guangyang Wu, Zhibin Qin, Wenting Luan, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu</p>
+    </div>
+    <div class="bib">
+      <button type="button" class="copy" data-copy="#bibtex" hidden>Copy</button>
+<pre id="bibtex"><code>@misc{wu2026worldrua,
+  title  = {{WorldRUA}: Zero-Shot Robot-Use Agents with a
+            Built-in World Model},
+  author = {Guangyang Wu and Zhibin Qin and Wenting Luan and
+            Xiufeng Song and Wenzhen Li and Xinchao Wang and
+            Yongbin Zheng and Xiaohong Liu},
+  year   = {2026},
+  eprint = {2612.38306},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url    = {https://arxiv.org/abs/2612.38306}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="https://wuro-ai.github.io/" aria-label="WURO home"><img src="assets/wuro-wordmark.svg" alt="WURO" width="145" height="32"></a>
+    <p>WorldRUA is part of WURO, a research initiative for embodied intelligence.</p>
+    <a class="up" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="hero-cloud.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
