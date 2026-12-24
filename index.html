@@ -99,7 +99,7 @@
 <!-- ───────────── Results ───────────── -->
 <section class="results" id="results" aria-labelledby="results-h">
   <div class="wrap head">
-    <p class="bridge">Against OpenRUA with the same LLM on two public benchmarks, and on a real robot:</p>
+    <p class="bridge">Against OpenRUA with the same LLM, on two public benchmarks:</p>
     <h2 class="h-m" id="results-h">Zero-shot. Faster. Precise where it&nbsp;counts.</h2>
     <div class="seg" role="group" aria-label="Agent model">
       <span class="seg-l">Agent model</span>
@@ -146,20 +146,6 @@
         <li><b><span data-count="82" data-dec="0">82</span>%</b><span class="lab">with less than 5&nbsp;mm of clearance</span></li>
         <li><b><span data-count="86" data-dec="0">86</span>%</b><span class="lab">on tasks with five or more touches</span></li>
       </ul>
-    </div>
-
-    <div class="pillar reveal real">
-      <div class="real-copy">
-        <h3>On a real robot <span class="real-tag">Opus 5.5</span></h3>
-        <p class="real-n"><b>8 of 12</b><span class="lab">trials completed with no human intervention: pipetting, egg placement, block stacking</span></p>
-      </div>
-      <figure class="real-fig">
-        <div class="real-pair">
-          <img src="media/real-wrist.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Photo from the left hand's wrist camera on the real robot: the pipette's tip above a tube rack and a beaker on a wooden table.">
-          <img src="media/real-model.jpg" width="960" height="720" loading="lazy" decoding="async" alt="The robot's world model at the same moment: the right hand holds the pipette above the tube, inside the left wrist camera's field of view.">
-        </div>
-        <figcaption>Right hand holds the pipette. Left hand's wrist camera checks the tip and the tube.</figcaption>
-      </figure>
     </div>
   </div>
 
@@ -388,6 +374,30 @@
       </div>
     </div>
   </article>
+
+  <div class="rr" id="real-robot">
+    <div class="wrap rr-head">
+      <p class="kicker">On a real robot</p>
+      <h2>Same move. Real robot.</h2>
+      <p class="sub">The same harness on a two-armed robot. Pipetting, egg placement and block stacking: 8 of 12 trials completed with no human intervention.</p>
+    </div>
+    <div class="rr-view" data-rr tabindex="0" role="region" aria-label="Photos from the real robot, scrollable">
+      <ul class="rr-track">
+        <li class="rr-task"><span>Pipetting</span></li>
+        <li class="rr-card look"><img src="media/rr-pipette-1.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from a wrist camera: a pipette standing in a beaker of orange liquid, outlined."><p><b>Look</b>The hand finds the pipette.</p></li>
+        <li class="rr-card act"><img src="media/rr-pipette-2.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from above: the right gripper closes on the pipette at the beaker."><p><b>Act</b>Grasp and lift.</p></li>
+        <li class="rr-card look"><img src="media/rr-pipette-3.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from the left wrist camera: the pipette tip, held by the right hand, above a rack with a tube."><p><b>Look</b>The other hand checks the tip and the tube.</p></li>
+        <li class="rr-card act"><img src="media/rr-pipette-4.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from above: the right arm brings the pipette over the tube."><p><b>Act</b>Align at the tube.</p></li>
+        <li class="rr-card act"><img src="media/rr-pipette-5.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from above: the gripper opens and backs off, the pipette is back in the beaker."><p><b>Act</b>Put it back.</p></li>
+        <li class="rr-task"><span>Egg placement</span></li>
+        <li class="rr-card look"><img src="media/rr-egg-1.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from the right wrist camera: eggs in a tray, one of them outlined at the left gripper."><p><b>Look</b>The other hand finds the egg.</p></li>
+        <li class="rr-card act"><img src="media/rr-egg-2.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from above: the left gripper over the egg tray."><p><b>Act</b>Grasp and lift.</p></li>
+        <li class="rr-card look"><img src="media/rr-egg-3.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from the right wrist camera: the egg held in the left gripper, outlined."><p><b>Look</b>The other hand checks the egg in the grip.</p></li>
+        <li class="rr-card look"><img src="media/rr-egg-4.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from the right wrist camera: a red bin with the held egg at its edge."><p><b>Look</b>The other hand checks the bin.</p></li>
+        <li class="rr-card act"><img src="media/rr-egg-5.webp" width="640" height="480" loading="lazy" decoding="async" draggable="false" alt="Real photo from above: the egg is in the red bin and the gripper backs off."><p><b>Act</b>Release.</p></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- ───────────── Closer ───────────── -->

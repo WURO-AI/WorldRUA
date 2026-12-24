@@ -753,3 +753,30 @@
   window.addEventListener("load", function () { size(); start(); });
   start();
 })();
+
+/* Real-robot photo strip: scrolls by itself; touch, drag, wheel or keys take over, and it resumes after a short rest. */
+(function () {
+  var view = document.querySelector('[data-rr]'); if (!view) return;
+  var track = view.querySelector('.rr-track'), copy = track.cloneNode(true);
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (still.matches) return;
+  [].forEach.call(copy.children, function (li) { li.setAttribute('aria-hidden', 'true'); var i = li.querySelector('img'); if (i) i.alt = ''; });
+  var span = 0; while (copy.firstChild) track.appendChild(copy.firstChild);
+  var SPEED = 38, REST = 2600, pos = 0, last = 0, holdUntil = 0, seen = false, raf = 0, down = null;
+  function measure() { span = track.scrollWidth / 2; }
+  function wrap() { if (!span) return; if (view.scrollLeft >= span) view.scrollLeft -= span; else if (view.scrollLeft <= 0) view.scrollLeft += span; }
+  function hold() { holdUntil = performance.now() + REST; }
+  function tick(t) {
+    raf = seen ? requestAnimationFrame(tick) : 0;
+    var dt = Math.min(64, t - last); last = t;
+    if (down || t < holdUntil) { wrap(); pos = view.scrollLeft; return; }
+    pos += SPEED * dt / 1000; if (span && pos >= span) pos -= span;
+    view.scrollLeft = pos;
+  }
+  ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown'].forEach(function (e) { view.addEventListener(e, hold, { passive: true }); });
+  view.addEventListener('pointerdown', function (e) { hold(); if (e.pointerType !== 'mouse' || e.button) return; down = { x: e.clientX, s: view.scrollLeft }; view.setPointerCapture(e.pointerId); view.classList.add('drag'); });
+  view.addEventListener('pointermove', function (e) { if (!down) return; view.scrollLeft = down.s - (e.clientX - down.x); if (span && (view.scrollLeft <= 0 || view.scrollLeft >= span)) { wrap(); down = { x: e.clientX, s: view.scrollLeft }; } });
+  ['pointerup', 'pointercancel'].forEach(function (n) { view.addEventListener(n, function () { if (!down) return; down = null; view.classList.remove('drag'); hold(); }); });
+  window.addEventListener('resize', measure); measure();
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { measure(); last = performance.now(); pos = view.scrollLeft; raf = requestAnimationFrame(tick); } }, { rootMargin: '80px' }).observe(view);
+})();
