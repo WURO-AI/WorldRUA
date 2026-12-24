@@ -760,7 +760,7 @@
   var track = view.querySelector('.rr-track'), copy = track.cloneNode(true);
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (still.matches) return;
-  [].forEach.call(copy.children, function (li) { li.setAttribute('aria-hidden', 'true'); var i = li.querySelector('img'); if (i) i.alt = ''; });
+  [].forEach.call(copy.children, function (li) { li.setAttribute('aria-hidden', 'true'); [].forEach.call(li.querySelectorAll('img'), function (i) { i.alt = ''; }); });
   var span = 0; while (copy.firstChild) track.appendChild(copy.firstChild);
   var SPEED = 38, REST = 2600, pos = 0, last = 0, holdUntil = 0, seen = false, raf = 0, down = null;
   function measure() { span = track.scrollWidth / 2; }
