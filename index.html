@@ -38,9 +38,9 @@
     <a class="brand-proj" href="#top" aria-label="WorldRUA, back to top"><span>WorldRUA</span></a>
   </div>
   <nav aria-label="Sections">
-    <a href="#results">Results</a>
     <a href="#harness">Harness</a>
     <a href="#features">Features</a>
+    <a href="#results">Results</a>
     <a href="#runs">Runs</a>
   </nav>
   <a class="btn btn-solid btn-sm" href="https://github.com/WURO-AI/WorldRUA">Code</a>
@@ -96,66 +96,10 @@
 </section>
 
 <div class="band">
-<!-- ───────────── Results ───────────── -->
-<section class="results" id="results" aria-labelledby="results-h">
-  <div class="wrap head">
-    <p class="bridge">Against OpenRUA with the same LLM, on two public benchmarks:</p>
-    <h2 class="h-m" id="results-h">Zero-shot. Faster. Precise where it&nbsp;counts.</h2>
-    <div class="seg" role="group" aria-label="Agent model">
-      <span class="seg-l">Agent model</span>
-      <button type="button" data-model="opus" aria-pressed="true">Opus 5.5</button>
-      <button type="button" data-model="deepseek" aria-pressed="false">DeepSeek</button>
-    </div>
-  </div>
-
-  <div class="wrap pillars">
-    <div class="pillar reveal">
-      <h3>Zero-shot</h3>
-      <p class="p-sub">Success rate</p>
-      <div class="pair" data-metric="rt_mean" data-unit="%" data-max="100">
-        <p class="pair-t">RoboTwin 2.0</p>
-        <div class="bar us"><i style="--w:90.6%"></i><b>90.6%</b><span>WorldRUA</span></div>
-        <div class="bar them"><i style="--w:74.0%"></i><b>74.0%</b><span>OpenRUA</span></div>
-      </div>
-      <div class="pair" data-metric="lp_succ" data-unit="%" data-max="100">
-        <p class="pair-t">LIBERO-PRO</p>
-        <div class="bar us"><i style="--w:82.0%"></i><b>82.0%</b><span>WorldRUA</span></div>
-        <div class="bar them"><i style="--w:63.6%"></i><b>63.6%</b><span>OpenRUA</span></div>
-      </div>
-    </div>
-
-    <div class="pillar reveal">
-      <h3>Faster</h3>
-      <p class="p-sub">Cost of one episode</p>
-      <div class="pair" data-metric="rt_min" data-unit=" min" data-max="36">
-        <p class="pair-t">RoboTwin 2.0 <span>minutes</span></p>
-        <div class="bar us"><i style="--w:22.2%"></i><b>8.0 min</b><span>WorldRUA</span></div>
-        <div class="bar them"><i style="--w:55.6%"></i><b>20.0 min</b><span>OpenRUA</span></div>
-      </div>
-      <div class="pair" data-metric="lp_steps" data-unit="" data-max="5200">
-        <p class="pair-t">LIBERO-PRO <span>environment steps</span></p>
-        <div class="bar us"><i style="--w:18.6%"></i><b>966</b><span>WorldRUA</span></div>
-        <div class="bar them"><i style="--w:85.6%"></i><b>4,452</b><span>OpenRUA</span></div>
-      </div>
-    </div>
-
-    <div class="pillar reveal precision">
-      <h3>Precise</h3>
-      <p class="p-sub">Success rate when it gets hard</p>
-      <ul>
-        <li><b><span data-count="82" data-dec="0">82</span>%</b><span class="lab">with less than 5&nbsp;mm of clearance</span></li>
-        <li><b><span data-count="86" data-dec="0">86</span>%</b><span class="lab">on tasks with five or more touches</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="wrap"><p class="fine"><a href="https://github.com/WURO-AI/WorldRUA">Full tables in the README →</a></p></div>
-</section>
-
 <!-- ───────────── One harness: the loop and a whole run ───────────── -->
 <section class="harness" id="harness" aria-labelledby="harness-h">
   <div class="wrap head">
-    <p class="bridge">What it takes:</p>
+    <p class="bridge">Behind that run:</p>
     <h2 class="h-m" id="harness-h">One harness.</h2>
     <p class="sub">An off-the-shelf LLM does the thinking. WorldRUA is the harness around it: the LLM writes a short program, the harness rehearses it in the robot's world model, and only what passes reaches the robot.</p>
   </div>
@@ -273,6 +217,62 @@
       </figure>
     </div>
   </div>
+</section>
+
+<!-- ───────────── Results ───────────── -->
+<section class="results" id="results" aria-labelledby="results-h">
+  <div class="wrap head">
+    <p class="bridge">Against OpenRUA with the same LLM, on two public benchmarks:</p>
+    <h2 class="h-m" id="results-h">Zero-shot. Faster. Precise where it&nbsp;counts.</h2>
+    <div class="seg" role="group" aria-label="Agent model">
+      <span class="seg-l">Agent model</span>
+      <button type="button" data-model="opus" aria-pressed="true">Opus 5.5</button>
+      <button type="button" data-model="deepseek" aria-pressed="false">DeepSeek</button>
+    </div>
+  </div>
+
+  <div class="wrap pillars">
+    <div class="pillar reveal">
+      <h3>Zero-shot</h3>
+      <p class="p-sub">Success rate</p>
+      <div class="pair" data-metric="rt_mean" data-unit="%" data-max="100">
+        <p class="pair-t">RoboTwin 2.0</p>
+        <div class="bar us"><i style="--w:90.6%"></i><b>90.6%</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:74.0%"></i><b>74.0%</b><span>OpenRUA</span></div>
+      </div>
+      <div class="pair" data-metric="lp_succ" data-unit="%" data-max="100">
+        <p class="pair-t">LIBERO-PRO</p>
+        <div class="bar us"><i style="--w:82.0%"></i><b>82.0%</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:63.6%"></i><b>63.6%</b><span>OpenRUA</span></div>
+      </div>
+    </div>
+
+    <div class="pillar reveal">
+      <h3>Faster</h3>
+      <p class="p-sub">Cost of one episode</p>
+      <div class="pair" data-metric="rt_min" data-unit=" min" data-max="36">
+        <p class="pair-t">RoboTwin 2.0 <span>minutes</span></p>
+        <div class="bar us"><i style="--w:22.2%"></i><b>8.0 min</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:55.6%"></i><b>20.0 min</b><span>OpenRUA</span></div>
+      </div>
+      <div class="pair" data-metric="lp_steps" data-unit="" data-max="5200">
+        <p class="pair-t">LIBERO-PRO <span>environment steps</span></p>
+        <div class="bar us"><i style="--w:18.6%"></i><b>966</b><span>WorldRUA</span></div>
+        <div class="bar them"><i style="--w:85.6%"></i><b>4,452</b><span>OpenRUA</span></div>
+      </div>
+    </div>
+
+    <div class="pillar reveal precision">
+      <h3>Precise</h3>
+      <p class="p-sub">Success rate when it gets hard</p>
+      <ul>
+        <li><b><span data-count="82" data-dec="0">82</span>%</b><span class="lab">with less than 5&nbsp;mm of clearance</span></li>
+        <li><b><span data-count="86" data-dec="0">86</span>%</b><span class="lab">on tasks with five or more touches</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap"><p class="fine"><a href="https://github.com/WURO-AI/WorldRUA">Full tables in the README →</a></p></div>
 </section>
 
 <!-- ───────────── Harder tasks ───────────── -->
