@@ -39,7 +39,7 @@ Guangyang Wu<sup>1,2,*</sup>, Zhibin Qin<sup>2,*</sup>, Wenting Luan<sup>3,*</su
 
 - **RoboTwin 2.0** · **90.6%** success vs 74.0% for OpenRUA with the same LLM, in **60% less time** per episode.
 - **LIBERO-PRO** (LIBERO-10 position swap) · **82.0%** success vs 63.6% for OpenRUA with the same LLM, with **78% fewer environment steps** per episode.
-- **Real robot** · the same harness runs a two-armed robot without change.
+- **Real robot** · **67%** success with the same harness on a two-armed robot, zero-shot.
 
 ## 🔬 Under the hood
 
