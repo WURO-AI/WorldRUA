@@ -2,45 +2,58 @@
 
 # WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model
 
-Guangyang Wu, Wenting Luan, Zhibin Qin, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu
+Guangyang Wu<sup>1,2,*</sup>, Zhibin Qin<sup>2,*</sup>, Wenting Luan<sup>3,*</sup>, Xiufeng Song<sup>1</sup>, Wenzhen Li<sup>1</sup>, Xinchao Wang<sup>2</sup>, Yongbin Zheng<sup>3</sup>, Xiaohong Liu<sup>1,4,&dagger;</sup>
 
-[![WURO](https://img.shields.io/badge/WURO-Research-171e22.svg)](https://github.com/WURO-AI)
+<sup>*</sup>Equal contribution &nbsp; <sup>&dagger;</sup>Corresponding author
+
+<sup>1</sup>Shanghai Jiao Tong University &nbsp; <sup>2</sup>National University of Singapore &nbsp; <sup>3</sup>National University of Defense Technology &nbsp; <sup>4</sup>Shanghai Innovation Institute
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.38306-b31b1b.svg)](https://arxiv.org/abs/2612.38306)
+[![Project Page](https://img.shields.io/badge/Project-Page-2ea44f.svg)](https://wuro-ai.github.io/WorldRUA/)
 [![Installation](https://img.shields.io/badge/Setup-Installation-2563eb.svg)](INSTALL.md)
 [![Evaluation](https://img.shields.io/badge/Guide-Evaluation-16836b.svg)](docs/GUIDE.md#evaluation-protocol)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![WURO · World Understanding & Robotics](https://wuro-ai.github.io/badge/wuro.svg)](https://wuro-ai.github.io/)
 
 </div>
 
-<h2 align="center">Just enough world to act.</h2>
+<h2 align="center">One hand holds. The other looks.</h2>
 
-- **One harness.** An off-the-shelf LLM writes and runs robot programs through WorldRUA.
-- **Active perception.** The LLM chooses where to look and when to move the camera closer.
-- **On-demand modeling.** It refines the world model only where the next move demands precision.
+<p align="center">With WorldRUA, an off-the-shelf LLM can operate a robot zero-shot:<br>the robot looks where it needs to and rehearses every move in its own world model before making it.</p>
+
+- **Active perception.** When a rehearsal cannot decide, a camera goes to look. The LLM picks which camera, from which side and how close.
+- **Rehearsal first.** Every program is rehearsed in a world model the robot builds from its own cameras, precise only where the next move needs it. Only what passes reaches the robot.
+- **One harness, zero-shot.** No robot data and no demonstrations. The same harness and the same manual for every task.
 
 <p align="center">
-  <a href="assets/worldrua.mp4?raw=true"><img src="assets/hero/tasks.webp" width="100%" alt="Three tasks in rotation. The robot inspects a nearby moka pot, locates a clock button and identifies a red stapler. Each scene shows the robot beside its world model."></a>
+  <a href="https://wuro-ai.github.io/WorldRUA/"><img src="assets/hero_mug.webp" width="100%" alt="Hanging a mug on a rack. One hand holds the mug while the wrist camera on the other hand looks at the rack. The move is rehearsed in the world model, it passes, and the robot hangs the mug. The robot is on the left and its world model is on the right."></a>
   <br>
   <a href="assets/worldrua.mp4?raw=true"><strong>▶ Watch all six tasks · 7:11</strong></a> &nbsp;·&nbsp; <a href="assets/six-tasks.jpg">Task gallery</a>
 </p>
 
+## 📢 News
+
+- **2026-12** Paper on [arXiv](https://arxiv.org/abs/2612.38306), code released.
+
 ## ✨ Highlights
 
-- **RoboTwin 2.0** · **90.6%** success vs. 74.0% for OpenRUA, with **60% less time** per episode.
-- **LIBERO-PRO** · **82.0%** success vs. 63.6% for OpenRUA, with **78% fewer steps** per episode.
+- **RoboTwin 2.0** · **90.6%** success vs 74.0% for OpenRUA with the same LLM, in **60% less time** per episode.
+- **LIBERO-PRO** (LIBERO-10 position swap) · **82.0%** success vs 63.6% for OpenRUA with the same LLM, with **78% fewer environment steps** per episode.
+- **Real robot** · the same harness runs a two-armed robot without change: **8 of 12** trials completed with no human intervention.
 
 ## 🔬 Under the hood
 
 <p align="center">
-  <img src="assets/pipeline.png" width="98%" alt="WorldRUA checks motion clearance against uncertainty and identifies the surface that needs a closer look.">
+  <img src="assets/pipeline.png" width="98%" alt="WorldRUA checks the clearance of a motion against the uncertainty of its world model and names the object that needs a closer look.">
 </p>
 
-If the harness cannot tell whether a move fits, it reports which surface is uncertain and how precisely it needs to be measured. The agent can inspect it or revise the program. The robot executes only the steps that pass rehearsal.
+When a rehearsal cannot decide whether a move fits, the harness names the object in doubt and how precisely it must be seen. The LLM can send a camera to look or revise the program. Only the steps that pass rehearsal reach the robot.
 
 [Architecture](docs/ARCHITECTURE.md) · [Agent manual](agent/CLAUDE.md) · [Scene memory](docs/GUIDE.md#scene-memory)
 
 ## 📊 Benchmark results
 
-Each pair compares OpenRUA and WorldRUA with the same agent model. The two benchmark comparisons in Highlights use Opus 5.5.
+Each pair compares OpenRUA and WorldRUA with the same LLM; the Highlights use Opus 5.5. These numbers are the paper's additional-baselines tables. The paper's main tables compare with ORA, which reaches 85.0% on RoboTwin 2.0 with Opus 5.5.
 
 ### RoboTwin 2.0
 
@@ -63,6 +76,19 @@ The LIBERO-10 position-swap suite covers ten tasks with 50 initial states each. 
 | Opus 5.5 | **WorldRUA** | **82.0%** | **9.8** | **966** | **25.8** |
 | DeepSeek | OpenRUA | 46.6% | 35.5 | 5,061 | 111.6 |
 | DeepSeek | **WorldRUA** | **71.4%** | **12.9** | **1,061** | **54.9** |
+
+### Real robot
+
+A two-armed ARX X5 with one fixed and two wrist RGB-D cameras, driven by the same harness and manual as in simulation, with Opus 5.5. Each task has four stages and is run four times; a trial counts when all four stages succeed with no human intervention.
+
+| Task | Trials completed ↑ |
+|:---|---:|
+| Pipetting | 3 of 4 |
+| Egg placement | 2 of 4 |
+| Block stacking | 3 of 4 |
+| **All** | **8 of 12** |
+
+Counted per stage, 43 of 48 succeed.
 
 ## 🛠️ Quick start
 
@@ -112,11 +138,15 @@ Use a fresh `--out` directory when changing settings. Existing results are reuse
 
 ```bibtex
 @misc{wu2026worldrua,
-  title  = {{WorldRUA}: Zero-Shot Robot-Use Agents with a Built-in World Model},
-  author = {Guangyang Wu and Wenting Luan and Zhibin Qin and Xiufeng Song and
-            Wenzhen Li and Xinchao Wang and Yongbin Zheng and Xiaohong Liu},
-  year   = {2026},
-  url    = {https://github.com/WURO-AI/WorldRUA}
+  title         = {{WorldRUA}: Zero-Shot Robot-Use Agents with a Built-in World Model},
+  author        = {Guangyang Wu and Zhibin Qin and Wenting Luan and
+                   Xiufeng Song and Wenzhen Li and Xinchao Wang and
+                   Yongbin Zheng and Xiaohong Liu},
+  year          = {2026},
+  eprint        = {2612.38306},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.38306},
 }
 ```
 
