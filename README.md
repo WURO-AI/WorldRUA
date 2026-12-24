@@ -53,7 +53,7 @@ When a rehearsal cannot decide whether a move fits, the harness names the object
 
 ## 📊 Benchmark results
 
-Each pair compares OpenRUA and WorldRUA with the same LLM; the Highlights use Opus 5.5. These numbers are the paper's additional-baselines tables. The paper's main tables compare with ORA, which reaches 85.0% on RoboTwin 2.0 with Opus 5.5.
+Each pair compares OpenRUA and WorldRUA with the same LLM, Opus 5.5 or DeepSeek v4.1-Flash (DeepSeek in the tables); the Highlights use Opus 5.5. These numbers are the paper's additional-baselines tables. The paper's main tables compare with ORA, which reaches 85.0% on RoboTwin 2.0 with Opus 5.5.
 
 ### RoboTwin 2.0
 
