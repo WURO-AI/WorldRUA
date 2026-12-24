@@ -26,7 +26,7 @@ Guangyang Wu<sup>1,2,*</sup>, Zhibin Qin<sup>2,*</sup>, Wenting Luan<sup>3,*</su
 - **One harness, zero-shot.** No robot data and no demonstrations. The same harness and the same manual for every task.
 
 <p align="center">
-  <a href="https://wuro-ai.github.io/WorldRUA/"><img src="assets/hero_mug.webp" width="100%" alt="Hanging a mug on a rack. One hand holds the mug while the wrist camera on the other hand looks at the rack. The move is rehearsed in the world model, it passes, and the robot hangs the mug. The robot is on the left and its world model is on the right."></a>
+  <a href="https://wuro-ai.github.io/WorldRUA/"><img src="assets/hero_mug.webp" width="100%" alt="Hanging a mug on a rack, start to finish. The robot glances at the scene, looks at the mug up close, grasps it and passes it to the other hand. The rehearsal of the hang cannot decide, so the free hand's wrist camera looks at the rack. Rehearsed again in the world model, the move passes, and the mug goes on the hook."></a>
   <br>
   <a href="assets/worldrua.mp4?raw=true"><strong>▶ Watch all six tasks · 7:11</strong></a> &nbsp;·&nbsp; <a href="assets/six-tasks.jpg">Task gallery</a>
 </p>
